@@ -18,6 +18,12 @@ importers:
       '@types/react-dom':
         specifier: ^18.0.11
         version: 18.3.2
+      '@umijs/lint':
+        specifier: ^4.3.36
+        version: 4.3.36(eslint@8.57.1)(stylelint@14.16.1)(typescript@5.7.2)
+      eslint:
+        specifier: ^8.57.0
+        version: 8.57.1
       husky:
         specifier: ^9
         version: 9.1.7
@@ -33,6 +39,9 @@ importers:
       prettier-plugin-packagejson:
         specifier: ^2.4.3
         version: 2.4.3(prettier@2.8.8)
+      stylelint:
+        specifier: ^14.16.1
+        version: 14.16.1
       typescript:
         specifier: ^5
         version: 5.7.2
@@ -5470,7 +5479,7 @@ snapshots:
 
   '@stylelint/postcss-css-in-js@0.38.0(postcss-syntax@0.36.2(postcss@8.4.49))(postcss@8.4.49)':
     dependencies:
-      '@babel/core': 7.23.6
+      '@babel/core': 7.26.0
       postcss: 8.4.49
       postcss-syntax: 0.36.2(postcss@8.4.49)
     transitivePeerDependencies:
