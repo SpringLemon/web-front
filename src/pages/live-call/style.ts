@@ -32,7 +32,9 @@ export const useStyles = createStyles(() => {
     },
     avatarContainer: {
       position: 'relative',
+      marginBottom: '300px',
       width: '190px',
+      height: '190px',
       textAlign: 'center',
       p: {
         marginTop: 'var(--common-margin-5x)',
@@ -82,8 +84,18 @@ export const useStyles = createStyles(() => {
     rect3: {
       animationDelay: '1.2s !important',
     },
+    callStatus: {
+      fontSize: 'var(--common-font-size-large)',
+      color: 'var(--common-color-text-white)',
+    },
+    operationArea: {
+      marginTop: 'var(--common-margin-7x)',
+    },
     buttonGroup: {
-      marginTop: '290px',
+      display: 'flex',
+      justifyContent: 'space-between',
+      width: '290px',
+      height: '120px',
     },
     buttonBox: {
       textAlign: 'center',
@@ -101,11 +113,25 @@ export const useStyles = createStyles(() => {
       width: '90px',
       height: '90px',
       borderRadius: '50%',
-      background: 'var(--common-color-success)',
       cursor: 'pointer',
       svg: {
         fontSize: '42px',
         color: 'var(--common-color-white)',
+      },
+    },
+    initiateButton: {
+      background: 'var(--common-color-success)',
+    },
+    hangUpButton: {
+      background: 'var(--common-color-error)',
+      svg: {
+        fontSize: '50px',
+      },
+    },
+    micButton: {
+      background: 'var(--common-color-bg-gray-2)',
+      svg: {
+        fontSize: '36px',
       },
     },
     ripple: {

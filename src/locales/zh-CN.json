@@ -1,4 +1,9 @@
 {
   "live_call_avatar_title": "雅思英语老师",
-  "live_call_initiate_call_label": "发起通话"
+  "live_call_initiate_call_label": "发起通话",
+  "live_call_hang_up_label": "挂断",
+  "live_call_open_mic_label": "开麦",
+  "live_call_close_mic_label": "闭麦",
+  "live_call_call_status_in_call_label": "通话中",
+  "live_call_call_status_ended_label": "通话结束"
 }
