@@ -1,10 +1,12 @@
 {
+  "name": "realtime_ai_ielts_web_front",
   "private": true,
   "author": "nozomi <13508085664@163.com>",
   "scripts": {
     "build": "umi build",
     "dev": "umi dev",
     "postinstall": "umi setup",
+    "openapi": "umi openapi",
     "prepare": "husky",
     "setup": "umi setup",
     "start": "npm run dev"
@@ -14,8 +16,11 @@
     "@fortawesome/fontawesome-svg-core": "^6.7.1",
     "@fortawesome/free-solid-svg-icons": "^6.7.1",
     "@fortawesome/react-fontawesome": "^0.2.2",
+    "@umijs/max-plugin-openapi": "^2.0.3",
+    "agora-rtc-react": "^2.3.0",
     "antd": "^5.18.3",
     "antd-style": "^3.7.1",
+    "swagger-ui-dist": "^5.18.2",
     "umi": "^4.3.36"
   },
   "devDependencies": {

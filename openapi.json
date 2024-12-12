@@ -1,0 +1,95 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "backend",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    },
+    {
+      "url": "https://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/api/realtime/init": {
+      "post": {
+        "summary": "获取实时通话的Token和ChannelName",
+        "tags": ["realtime"],
+        "operationId": "getRealTimeInitInfo",
+        "responses": {
+          "200": {
+            "description": "获取信息成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RealTimeInitRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CommonResponse": {
+        "type": "object",
+        "required": ["code", "message", "data"],
+        "properties": {
+          "code": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "description": "公用的data字段"
+          }
+        }
+      },
+      "AppId": {
+        "description": "声网APP ID",
+        "type": "string"
+      },
+      "ChannelName": {
+        "description": "频道名字",
+        "type": "string"
+      },
+      "Agoratoken": {
+        "description": "声网Token",
+        "type": "string"
+      },
+      "RealTimeInitRes": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CommonResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": ["appId", "channelName", "token"],
+                "properties": {
+                  "appId": {
+                    "$ref": "#/components/schemas/AppId"
+                  },
+                  "channelName": {
+                    "$ref": "#/components/schemas/ChannelName"
+                  },
+                  "token": {
+                    "$ref": "#/components/schemas/Agoratoken"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,7 @@
 {
+  "api_error_none_response": "请求已发送，无响应",
+  "api_error_request": "未知错误，请求错误",
+
   "live_call_avatar_title": "雅思英语老师",
   "live_call_initiate_call_label": "发起通话",
   "live_call_hang_up_label": "挂断",
