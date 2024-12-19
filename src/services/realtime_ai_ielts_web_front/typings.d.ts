@@ -27,7 +27,7 @@ declare namespace API {
     voice?: voice;
   };
 
-  type Uid = string;
+  type Uid = number;
 
   type voice = string;
 }

@@ -26,7 +26,7 @@ function LiveCallApp() {
   const [appid, setAppid] = useState<string>('');
   const [channel, setChannel] = useState<string>('');
   const [token, setToken] = useState<string>('');
-  const [uid, setUid] = useState<string>('');
+  const [uid, setUid] = useState<number>();
   const [micStatus, setMicStatus] = useState<boolean>(true);
 
   // 进入channel
