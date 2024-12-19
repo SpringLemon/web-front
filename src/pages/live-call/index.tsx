@@ -8,7 +8,6 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import AgoraRTC, {
   AgoraRTCProvider,
-  LocalUser,
   RemoteUser,
   useJoin,
   useLocalMicrophoneTrack,
@@ -24,16 +23,14 @@ function LiveCallApp() {
   const { styles } = useStyles();
 
   const [calling, setCalling] = useState<boolean>(false);
-  const [appId, setAppId] = useState<string>('');
+  const [appid, setAppid] = useState<string>('');
   const [channel, setChannel] = useState<string>('');
   const [token, setToken] = useState<string>('');
+  const [uid, setUid] = useState<string>('');
   const [micStatus, setMicStatus] = useState<boolean>(true);
 
   // 进入channel
-  useJoin(
-    { appid: appId, channel: channel, token: token ? token : null },
-    calling,
-  );
+  useJoin({ appid, channel, token, uid }, calling);
 
   // 本地用户
   const { localMicrophoneTrack } = useLocalMicrophoneTrack(micStatus);
@@ -45,12 +42,15 @@ function LiveCallApp() {
   const bubbleBg = calling ? '--common-color-success' : '--common-color-error';
 
   const startCall = async () => {
-    const res = await getRealTimeInitInfo();
+    const res = await getRealTimeInitInfo({
+      voice: 'alloy',
+    });
     if (res.code === 200) {
       const data = res.data;
-      setAppId(data.appId);
+      setAppid(data.appId);
       setChannel(data.channelName);
       setToken(data.token);
+      setUid(data.uid);
       // 开始通话
       setCalling(true);
     }
@@ -59,6 +59,8 @@ function LiveCallApp() {
   const closeCall = () => {
     setCalling(false);
   };
+
+  console.log(remoteUsers);
 
   return (
     <>
@@ -160,10 +162,6 @@ function LiveCallApp() {
         </div>
       </div>
       <div id="channel-user">
-        <LocalUser
-          audioTrack={localMicrophoneTrack}
-          micOn={micStatus}
-        ></LocalUser>
         {remoteUsers.map((user) => (
           <div className="user" key={user.uid}>
             <RemoteUser user={user}></RemoteUser>

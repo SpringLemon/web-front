@@ -15,6 +15,19 @@ declare namespace API {
   type RealTimeInitRes =
     // #/components/schemas/CommonResponse
     CommonResponse & {
-      data?: { appId: AppId; channelName: ChannelName; token: Agoratoken };
+      data?: {
+        appId: AppId;
+        channelName: ChannelName;
+        token: Agoratoken;
+        uid: Uid;
+      };
     };
+
+  type RealTimeReq = {
+    voice?: voice;
+  };
+
+  type Uid = string;
+
+  type voice = string;
 }

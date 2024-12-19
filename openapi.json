@@ -18,6 +18,16 @@
         "summary": "获取实时通话的Token和ChannelName",
         "tags": ["realtime"],
         "operationId": "getRealTimeInitInfo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RealTimeReq"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "获取信息成功",
@@ -55,6 +65,10 @@
         "description": "声网APP ID",
         "type": "string"
       },
+      "Uid": {
+        "description": "uid",
+        "type": "string"
+      },
       "ChannelName": {
         "description": "频道名字",
         "type": "string"
@@ -62,6 +76,19 @@
       "Agoratoken": {
         "description": "声网Token",
         "type": "string"
+      },
+      "voice": {
+        "description": "AI 声音类型",
+        "type": "string"
+      },
+      "RealTimeReq": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "voice": {
+            "$ref": "#/components/schemas/voice"
+          }
+        }
       },
       "RealTimeInitRes": {
         "allOf": [
@@ -73,7 +100,7 @@
             "properties": {
               "data": {
                 "type": "object",
-                "required": ["appId", "channelName", "token"],
+                "required": ["appId", "channelName", "token", "uid"],
                 "properties": {
                   "appId": {
                     "$ref": "#/components/schemas/AppId"
@@ -83,6 +110,9 @@
                   },
                   "token": {
                     "$ref": "#/components/schemas/Agoratoken"
+                  },
+                  "uid": {
+                    "$ref": "#/components/schemas/Uid"
                   }
                 }
               }
