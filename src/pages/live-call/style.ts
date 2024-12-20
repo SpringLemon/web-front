@@ -163,5 +163,10 @@ export const useStyles = createStyles(() => {
     ripple3: {
       animationDelay: '1.8s !important',
     },
+    spin: {
+      i: {
+        background: 'var(--common-color-bg-white) !important',
+      },
+    },
   };
 });

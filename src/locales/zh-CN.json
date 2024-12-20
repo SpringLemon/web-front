@@ -8,5 +8,6 @@
   "live_call_open_mic_label": "开麦",
   "live_call_close_mic_label": "静音",
   "live_call_call_status_in_call_label": "通话中",
-  "live_call_call_status_ended_label": "通话结束"
+  "live_call_call_status_ended_label": "通话结束",
+  "live_call_connect_error_tips": "连接失败"
 }

@@ -67,7 +67,7 @@
       },
       "Uid": {
         "description": "uid",
-        "type": "string"
+        "type": "number"
       },
       "ChannelName": {
         "description": "频道名字",
