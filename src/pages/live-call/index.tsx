@@ -27,7 +27,7 @@ function LiveCallApp() {
   const [appid, setAppid] = useState<string>('');
   const [channel, setChannel] = useState<string>('');
   const [token, setToken] = useState<string>('');
-  const [uid, setUid] = useState<number>();
+  const [uid, setUid] = useState<number>(2);
   const [micStatus, setMicStatus] = useState<boolean>(true);
   const [messageApi, contextHolder] = message.useMessage();
 
@@ -192,6 +192,49 @@ function LiveCallApp() {
 export default function LiveCallPage() {
   // 搭建客户端
   const client = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
+
+  // 解码服务端发送的数据块(如果数据块太大会拆分发送，所以如果遇到拆分后续需要重新组装起来)
+  function decodeAndHandleDataChunk(dataChunk: Uint8Array) {
+    const decoder = new TextDecoder('utf-8');
+    const dataString = decoder.decode(dataChunk);
+
+    console.log(dataString);
+    // 例如
+    // item_AgxVtX2UPmaEPbuV86J02|1|1|eyJldmVudF9pZCI6ICJldmVudF9BZ3hWdU9pWmF0VkVrdGk5Z0xRR2kiLCAicmVzcG9uc2VfaWQiOiAicmVzcF9BZ3hWdEg4VFJCd2NMTzNtSG84NkIiLCAiaXRlbV9pZCI6ICJpdGVtX0FneFZ0WDJVUG1hRVBidVY4NkowMiIsICJvdXRwdXRfaW5kZXgiOiAwLCAiY29udGVudF9pbmRleCI6IDAsICJkZWx0YSI6ICIgdG8iLCAidHlwZSI6ICJyZXNwb25zZS5hdWRpb190cmFuc2NyaXB0LmRlbHRhIn0=
+    // 分别是 msgId|当前数据块所处序号|数据块总序号|数据
+    // 拆分输入字符串，获取Base64编码部分
+    // todo 多个数据块如何解析组装（需要一个全局的缓冲数组，拿到数据块的时候先判断，如果该数据块还未接收完，则放入缓冲数组）
+    const parts = dataString.split('|');
+
+    if (parts.length !== 4) {
+      throw new Error('Invalid input format');
+    }
+
+    // const messageId = parts[0];
+    // const currentNum = parts[1];
+    // const totalNum = parts[2];
+    // 获取 Base64 部分
+    const base64Encoded = parts[3];
+
+    // 使用 atob() 解码 Base64 字符串
+    const binaryString = atob(base64Encoded);
+
+    // 将二进制字符串转换为 Uint8Array
+    const len = binaryString.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryString.charCodeAt(i);
+    }
+
+    // 打印解析后的数据
+    console.log(decoder.decode(bytes));
+  }
+
+  // 监听事件 服务端发送的文字信息（流式字幕，控制命令等）
+  client.on('stream-message', (uid, payload) => {
+    console.info(`received data stream message from ${uid}: `, payload);
+    decodeAndHandleDataChunk(payload);
+  });
 
   return (
     <AgoraRTCProvider client={client}>
